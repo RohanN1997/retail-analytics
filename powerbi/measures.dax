@@ -1,0 +1,41 @@
+// Create separately via Modeling > New measure. Use GBP formatting on money.
+Valid Lines = COUNTROWS(FactTransactions)
+
+Positive Billed Value =
+DIVIDE(CALCULATE(SUM(FactTransactions[value_1e4]), FactTransactions[line_type] = "positive"), 10000, 0)
+
+Negative Line Value =
+-DIVIDE(CALCULATE(SUM(FactTransactions[value_1e4]), FactTransactions[line_type] = "negative"), 10000, 0)
+
+Net Line Value = DIVIDE(SUM(FactTransactions[value_1e4]), 10000, 0)
+
+Negative Value Ratio = DIVIDE([Negative Line Value], [Positive Billed Value])
+
+Positive Invoices =
+CALCULATE(DISTINCTCOUNT(FactTransactions[invoice_no]), FactTransactions[line_type] = "positive")
+
+Average Positive Invoice Value = DIVIDE([Positive Billed Value], [Positive Invoices])
+
+Known Positive Customers =
+CALCULATE(DISTINCTCOUNTNOBLANK(FactTransactions[customer_id]), FactTransactions[line_type] = "positive")
+
+Repeat Customers =
+VAR KnownCustomers =
+    CALCULATETABLE(
+        FILTER(VALUES(FactTransactions[customer_id]), NOT ISBLANK(FactTransactions[customer_id])),
+        FactTransactions[line_type] = "positive"
+    )
+RETURN
+    COUNTROWS(
+        FILTER(KnownCustomers, CALCULATE([Positive Invoices]) >= 2)
+    )
+
+Repeat Customer Rate = DIVIDE([Repeat Customers], [Known Positive Customers])
+
+Unknown Customer Value =
+CALCULATE([Positive Billed Value], ISBLANK(FactTransactions[customer_id]))
+
+Unknown Customer Value Share = DIVIDE([Unknown Customer Value], [Positive Billed Value])
+
+Positive Quantity =
+CALCULATE(SUM(FactTransactions[quantity]), FactTransactions[line_type] = "positive")

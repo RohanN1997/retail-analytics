@@ -1,0 +1,16 @@
+{
+  "lines": 534129,
+  "gross_positive_1e4": 106421108040,
+  "negative_1e4": 8939797300,
+  "net_1e4": 97481310740,
+  "positive_invoices": 19960,
+  "known_positive_customers": 4338,
+  "unknown_customer_positive_1e4": 17549019100,
+  "repeat_customers": 2845,
+  "negative_value_ratio_pct": 8.400398628287013,
+  "repeat_customer_pct": 65.58321807284463,
+  "unknown_positive_value_pct": 16.490167621073756,
+  "average_positive_invoice_gbp": 533.1718839679359,
+  "net_with_exact_repeats_gbp": 9769872.054,
+  "cross_check": "SQL and Pandas KPI, monthly, country and repeat-customer results match exactly"
+}

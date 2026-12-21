@@ -1,0 +1,31 @@
+{
+  "raw_rows": 541909,
+  "raw_missing_by_column": {
+    "InvoiceNo": 0,
+    "StockCode": 0,
+    "Description": 1454,
+    "Quantity": 0,
+    "InvoiceDate": 0,
+    "UnitPrice": 0,
+    "CustomerID": 135080,
+    "Country": 0
+  },
+  "raw_exact_repeats": 5268,
+  "dispositions": {
+    "included": 534129,
+    "exact_repeat": 5268,
+    "zero_price": 2510,
+    "invalid_numeric": 2
+  },
+  "included_rows": 534129,
+  "included_missing_customer_id": 132565,
+  "included_missing_description": 0,
+  "invalid_customer_ids_treated_as_unknown": 0,
+  "high_value_positive_iqr_threshold_gbp": 38.4,
+  "high_value_positive_lines": 42624,
+  "repeat_net_value_if_included_1e4": 217409800,
+  "source_sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+  "source_file": "Online Retail.xlsx",
+  "first_included_date": "2010-12-01",
+  "last_included_date": "2011-12-09"
+}
